@@ -13,7 +13,7 @@ Sử dụng execution plan đưa ra chi phí của câu truy vấn khi sử 
 Trong trường hợp này, cơ sở dữ liệu sử dụng cây chỉ mục để tìm mục phù hợp cuối cùng. Từ đó trở đi, nó đi theo chuỗi nút lá Lá hướng lên trên, như Hình 6.2. Vì vậy, đây là lý do tại sao cơ sở dữ liệu sử dụng danh sách liên kết đôi để xây dựng chuỗi nút lá.
 Tất nhiên, điều quan trọng là phạm vi chỉ mục được quét theo thứ tự ngược lại chính xác khi cần cho mệnh đề order by.
 
-### Quan trọng: "Cơ sở dữ liệu có thể đọc index theo 2 hướng".
+     Quan trọng: "Cơ sở dữ liệu có thể đọc index theo 2 hướng".
 
 ![6 2](https://user-images.githubusercontent.com/24623796/57984395-a345a400-7a85-11e9-8338-cef4bc8bae25.png)
 
@@ -31,7 +31,7 @@ Hình vẽ trên thể hiện rằng, sau khi sắp xếp doanh thu của 
 
 ![query3](https://user-images.githubusercontent.com/24623796/57984522-c755b500-7a86-11e9-9999-8391051aa562.png)
 
-### Chú ý: "Đối với MySql, cơ sở dữ liệu sẽ bỏ qua ASC và DESC đối với việc định nghĩa chỉ mục ".
+     Chú ý: "Đối với MySql, cơ sở dữ liệu sẽ bỏ qua ASC và DESC đối với việc định nghĩa chỉ mục ".
 
 Bây giờ thứ tự chỉ mục tương ứng với thứ tự cần sắp xếp trong mệnh đề order by vì vậy cơ sở dữ liệu có thể bỏ qua hoạt động sắp xếp: 
 
