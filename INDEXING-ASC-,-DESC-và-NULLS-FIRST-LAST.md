@@ -10,7 +10,7 @@ Sử dụng execution plan đưa ra chi phí của câu truy vấn khi sử 
 
 ![execution1](https://user-images.githubusercontent.com/24623796/57984418-d5570600-7a85-11e9-99da-490181f27bbf.png)
 
-Trong trường hợp này, cơ sở dữ liệu sử dụng cây chỉ mục để tìm mục phù hợp cuối cùng. Từ đó trở đi, nó đi theo chuỗi nút lá Lá hướng lên trên, như Hình 6.2. Vì vậy, đây là lý do tại sao cơ sở dữ liệu sử dụng danh sách liên kết đôi để xây dựng chuỗi nút lá.
+Trong trường hợp này, cơ sở dữ liệu sử dụng _**"cây chỉ mục"**_ để tìm mục phù hợp cuối cùng. Từ đó trở đi, nó đi theo chuỗi nút lá hướng lên trên, như Hình 6.2. Vì vậy, đây là lý do tại sao cơ sở dữ liệu sử dụng _**"danh sách liên kết đôi"**_ để xây dựng chuỗi nút lá.
 Tất nhiên, điều quan trọng là phạm vi chỉ mục được quét theo thứ tự ngược lại chính xác khi cần cho mệnh đề order by.
 
      Quan trọng: "Cơ sở dữ liệu có thể đọc index theo 2 hướng".
@@ -21,23 +21,23 @@ Ví dụ sau không đáp ứng điều kiện tiên quyết này vì nó mixed 
 
 ![query2](https://user-images.githubusercontent.com/24623796/57984466-38489d00-7a86-11e9-9fef-a39eb99199b4.png)
 
-Câu truy vấn trên sẽ lấy ra doanh thu của ngày hôm qua và được sắp xếp giảm dần theo product_id, sau đó mới đến ngày hôm nay và cũng được sắp xếp giảm dần theo product_id. Tuy nhiên để lấy được doanh thu được sắp xếp theo yêu cầu, database sẽ phải “nhảy” trong quá trình quét chỉ mục (hình bên dưới). 
+Câu truy vấn trên sẽ lấy ra doanh thu của ngày hôm qua và được sắp xếp giảm dần theo product_id, sau đó mới đến ngày hôm nay và cũng được sắp xếp giảm dần theo product_id. Tuy nhiên để lấy được doanh thu được sắp xếp theo yêu cầu, database sẽ phải _**“nhảy”**_ trong quá trình quét chỉ mục (hình bên dưới). 
 
 ![6 3](https://user-images.githubusercontent.com/24623796/57984507-9bd2ca80-7a86-11e9-8c88-9cbab9b21296.png)
 
 Hình vẽ trên thể hiện rằng, sau khi sắp xếp doanh thu của ngày hôm trước (‘**yesterday**’) giảm dần theo **PRODUCT_ID** thì sẽ liên kết với danh thu của ngày hôm nay (today) giảm dần theo **PRODUCT_ID**. Tuy nhiên chỉ mục index không có liên kết tử sản phẩm có **PRODUCT_ID** nhỏ nhất bán ngày hôm qua tới sản phẩm có **PRODUCT_ID** lớn nhất bán ngày hôm nay, do đó không thể sử dụng index trong trường hợp này. 
 
-Đối với trường hợp như vậy, cơ sở dữ liệu đưa ra một phương pháp đơn giản để chỉnh sửa thứ tự index đối với thứ tự trong order by, cụ thể là ta sẽ sử dụng **ASC** và **DESC** trong phần khai báo chỉ mục: 
+Đối với trường hợp như vậy, cơ sở dữ liệu đưa ra một phương pháp đơn giản để chỉnh sửa thứ tự index đối với thứ tự trong **Order By**, cụ thể là ta sẽ sử dụng **ASC** và **DESC** trong phần khai báo chỉ mục: 
 
 ![query3](https://user-images.githubusercontent.com/24623796/57984522-c755b500-7a86-11e9-9999-8391051aa562.png)
 
      Chú ý: "Đối với MySql, cơ sở dữ liệu sẽ bỏ qua ASC và DESC đối với việc định nghĩa chỉ mục ".
 
-Bây giờ thứ tự chỉ mục tương ứng với thứ tự cần sắp xếp trong mệnh đề order by vì vậy cơ sở dữ liệu có thể bỏ qua hoạt động sắp xếp: 
+Bây giờ thứ tự chỉ mục tương ứng với thứ tự cần sắp xếp trong mệnh đề **Order By** vì vậy cơ sở dữ liệu có thể bỏ qua hoạt động sắp xếp: 
 
 ![execution3](https://user-images.githubusercontent.com/24623796/57984550-10a60480-7a87-11e9-9aeb-7489b12d9691.png)
 
-Hình 6.4 thể hiện một cấu trúc index mới, có thay đổi sự sắp xếp của cột thứ 2 (product_id) khi thực hiện câu lệnh khai báo chỉ mục trên: 
+Hình 6.4 thể hiện một cấu trúc index mới, có thay đổi sự sắp xếp của cột thứ 2 (**product_id**) khi thực hiện câu lệnh khai báo chỉ mục trên: 
 
 ![6 4](https://user-images.githubusercontent.com/24623796/57984567-3af7c200-7a87-11e9-9b2e-d88eb1d478cf.png)
 
