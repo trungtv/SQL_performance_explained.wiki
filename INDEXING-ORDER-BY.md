@@ -1,6 +1,6 @@
 Những truy vấn SQL với một mệnh đề **order by** không cần sắp xếp kết quả rõ ràng nếu index liên quan đã đưa ra những bản ghi đã được sắp xếp theo yêu cầu. Có nghĩa là index được sử dụng trong mệnh đề where cũng phải phủ (cover) mệnh đề **order by**. 
 
-Trong ví dụ sau, hãy xem xét truy vấn sau đây, truy vấn này trả về các đơn hàng ngày hôm qua sắp xếp theo **sale_date** và **product_id**: 
+Trong ví dụ sau, câu truy vấn này trả về các đơn hàng ngày hôm qua sắp xếp theo **sale_date** và **product_id**: 
 
 ![query1](https://user-images.githubusercontent.com/23275042/57999596-20156400-7b00-11e9-962b-70964afc139a.png)
 
