@@ -71,9 +71,9 @@ Mặc dù cách tiếp cận “nested selects” là chưa thực sự chuẩn 
 
 Một phép kết nối SQL vẫn hiệu quả hơn cách tiếp cận “nested select” thậm chí nó tìm kiếm trên cùng một bộ chỉ mục vì nó tránh được rất nhiều giao tiếp trong mạng. Nó thậm trí vẫn nhanh hơn nếu tổng chi phí trao đổi dữ liệu lớn hơn vì sự trùng lặp của thuộc tính employee cho từng sale. Lý do là 2 chiều của hiệu năng: thời gian phản hồi và thông lượng; trong mạng máy tính chúng ta gọi chúng là độ chễ và băng thông. Băng thông chỉ có một ảnh hưởng nhỏ trong thời gian phản hồi nhưng độ chễ thì có ảnh hưởng to lớn. Điều này có nghĩa số lần truy suất cơ sở dữ liệu quan trọng hơn lượng dữ liệu cần truyền tải trong việc phản hồi.
 
-MẸO
-
+> **MẸO**
 Thực thi các phép kết nối trong cơ sở dữ liệu
+
 Hầu hết các công cụ ORM đề suất cách để tạo phép kết nối SQL. Mô hình eager fetching được cấu hình ở mức thuộc tính trong kết nối thực thể. Ví dụ thuộc tính employees trong lớp Sales. Công cụ ORM sau đó sẽ luôn kết nối bẳng EMPLOYEES khi truy cập vào bảng SALES. Cấu hình eager fetching trong kết nối thực thể phù hợp nếu bạn luôn cần chi tiết employee cùng với dữ liệu sales.
 
 Eager fetching không hiệu quả nếu bạn không cần những bản ghi con bất cứ khi nào bạn truy cập vào bản ghi cha. Với ví dụ ở trên, không cần thiết tải hết các bản ghi SALES khi lấy chi tiết về employees. Bạn có thể cần dữ liệu liên quan đến sales trong vài trường hợp khác – nhưng không phải thường xuyên. Một cấu hình tĩnh không phải là giải pháp.
