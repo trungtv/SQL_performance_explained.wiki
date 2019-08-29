@@ -1,13 +1,21 @@
 # 1.	Chương 1	6
-## 1.1.	Cấu trúc của một chỉ mục (index)	6
-## 1.2.	Nút lá chỉ mục (The Index Leaf Nodes)	7
-## 1.3.	Cây tìm kiếm (B-tree)	8
-## 1.4.	Vấn đề sử dụng index nhưng vẫn chậm, phần 1	10
+[## 1.1.	Cấu trúc của một chỉ mục (index)	6](https://github.com/trungtv/SQL_performance_explained/wiki/1.1.-C%E1%BA%A5u-tr%C3%BAc-c%E1%BB%A7a-m%E1%BB%99t-ch%E1%BB%89-m%E1%BB%A5c-(index))
+
+[## 1.2.	Nút lá chỉ mục (The Index Leaf Nodes)	7](https://github.com/trungtv/SQL_performance_explained/wiki/1.2.-N%C3%BAt-l%C3%A1-ch%E1%BB%89-m%E1%BB%A5c-(The-Index-Leaf-Nodes))
+
+[## 1.3.	Cây tìm kiếm (B-tree)	8](https://github.com/trungtv/SQL_performance_explained/wiki/1.3.-C%C3%A2y-t%C3%ACm-ki%E1%BA%BFm-(B-tree))
+
+[## 1.4.	Vấn đề sử dụng index nhưng vẫn chậm, phần 1	10](https://github.com/trungtv/SQL_performance_explained/wiki/1.4.-V%E1%BA%A5n-%C4%91%E1%BB%81-s%E1%BB%AD-d%E1%BB%A5ng-index-nh%C6%B0ng-v%E1%BA%ABn-ch%E1%BA%ADm,-ph%E1%BA%A7n-1)
+
 # 2.	Chương 2	14
-## 2.1.	Mệnh đề WHERE	14
-### 2.1.1.	Toán tử bằng	14
-### 2.1.2.	Khóa chính	14
-### 2.1.3.	Chỉ mục kết hợp (concatenated index)	16
+[## 2.1.	Mệnh đề WHERE	14](https://github.com/trungtv/SQL_performance_explained/wiki/2.1.-M%E1%BB%87nh-%C4%91%E1%BB%81-WHERE)
+
+[### 2.1.1.	Toán tử bằng	14](https://github.com/trungtv/SQL_performance_explained/wiki/2.1.1-To%C3%A1n-t%E1%BB%AD-b%E1%BA%B1ng)
+
+[### 2.1.2.	Khóa chính	14](https://github.com/trungtv/SQL_performance_explained/wiki/2.1.2.-Kh%C3%B3a-ch%C3%ADnh)
+
+[### 2.1.3.	Chỉ mục kết hợp (concatenated index)	16](https://github.com/trungtv/SQL_performance_explained/wiki/2.1.3.-Ch%E1%BB%89-m%E1%BB%A5c-k%E1%BA%BFt-h%E1%BB%A3p-(concatenated-index))
+
 ### 2.1.4.	Sử dụng chỉ mục nhưng truy vấn vẫn chậm, phần 2	21
 ## 2.2.	Hàm	25
 ### 2.2.1.	Tìm kiếm không phân biệt chữ hoa hay chữ thường sử dụng UPPER hoặc LOWER	25
